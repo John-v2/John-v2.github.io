@@ -212,3 +212,9 @@ nav ul a.active { color: var(--text); border-bottom: 1px solid var(--accent); pa
 .scroll-hint i { font-size: 18px; }
 .scroll-hint:hover { color: #fff; }
 @keyframes hint-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+
+/* project screenshot thumbnail */
+.pm-shot { margin: 14px 0 0; }
+.pm-shot a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid rgba(120,140,200,0.35); }
+.pm-shot img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: top; }
+.pm-shot figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
