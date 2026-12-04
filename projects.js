@@ -3,6 +3,7 @@ const body = document.getElementById('hp-body');
 const arrow = panel.querySelector('.hp-arrow');
 const GAP = 14, EDGE = 12;
 let active = null;
+let pinned = false;
 
 function fill(card) {
   const tpl = document.getElementById('tpl-' + card.dataset.project);
@@ -45,10 +46,11 @@ function place(card) {
   panel.style.top = Math.round(y) + 'px';
 }
 
-function show(card) {
+function show(card, pin = false) {
   if (!fill(card)) return;
   active = card;
-  panel.classList.remove('touch');
+  pinned = pin;
+  panel.classList.toggle('touch', pin);
   panel.classList.toggle('wide', card.classList.contains('featured'));
   panel.setAttribute('aria-hidden', 'false');
   place(card);
@@ -57,24 +59,27 @@ function show(card) {
 
 function hide() {
   active = null;
+  pinned = false;
   panel.classList.remove('show');
   panel.setAttribute('aria-hidden', 'true');
 }
 
 document.querySelectorAll('.card.clickable').forEach(card => {
-  card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(card); });
-  card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) show(card); });
+  card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) hide(); });
   card.addEventListener('click', e => {
-    if (e.pointerType === 'mouse') return;
     e.stopPropagation();
-    if (active === card) hide();
-    else { show(card); panel.classList.add('touch'); }
+    if (active === card && pinned) hide();
+    else show(card, true);
   });
-  card.addEventListener('focus', () => { if (!card.matches(':hover')) show(card); });
-  card.addEventListener('blur', hide);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+  });
+  card.addEventListener('focus', () => { if (!pinned && !card.matches(':hover')) show(card); });
+  card.addEventListener('blur', () => { if (!pinned) hide(); });
 });
 
 document.addEventListener('click', e => { if (active && !panel.contains(e.target) && !active.contains(e.target)) hide(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-addEventListener('scroll', () => { if (!active) return; panel.classList.contains('touch') ? hide() : place(active); }, { passive: true });
+addEventListener('scroll', () => { if (!active) return; pinned ? place(active) : hide(); }, { passive: true });
 addEventListener('resize', () => { if (active) place(active); });
