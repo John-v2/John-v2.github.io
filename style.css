@@ -229,3 +229,4 @@ nav ul a.active { color: var(--text); border-bottom: 1px solid var(--accent); pa
 .pm-gallery figcaption { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .pm-gallery-one { grid-template-columns: 1fr; max-width: 260px; margin: 14px auto; }
 .pm-gallery-one img { aspect-ratio: 9 / 19; object-position: top; }
+.pm-gallery-tall img { aspect-ratio: 3 / 4; }
