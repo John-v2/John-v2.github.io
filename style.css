@@ -227,3 +227,5 @@ nav ul a.active { color: var(--text); border-bottom: 1px solid var(--accent); pa
 .pm-gallery figure { margin: 0; }
 .pm-gallery img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid rgba(120,140,200,0.35); }
 .pm-gallery figcaption { font-size: 12px; color: var(--dim); margin-top: 4px; }
+.pm-gallery-one { grid-template-columns: 1fr; max-width: 260px; margin: 14px auto; }
+.pm-gallery-one img { aspect-ratio: 9 / 19; object-position: top; }
